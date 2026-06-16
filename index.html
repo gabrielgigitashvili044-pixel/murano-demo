@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murano Barber Club — Barbiere a Salerno</title>
+<meta name="description" content="Murano Barber Club — skin fade, tagli e barba di precisione su Corso Garibaldi, Salerno. Da Gianluca. Si parla inglese.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Murano Barber Club — Barbiere a Salerno">
+<meta property="og:description" content="Skin fade e tagli di precisione su Corso Garibaldi, Salerno. Da Gianluca. Prenota su WhatsApp.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#070A0F;--ink-2:#0A0E15;--panel:#0D131C;
+  --em:#5B9BD5;--em-deep:#3E6FA0;--em-bright:#A8CDF0;
+  --cream:#EAF0F7;--soft:#BCC8D6;--muted:#828D9C;
+  --line:rgba(91,155,213,.24);--line-soft:rgba(234,240,247,.08);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Archivo',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--em);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:linear-gradient(90deg,var(--em-deep),var(--em-bright))}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--em);font-weight:500}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--em))}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,11,10,.82);backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line-soft)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.45rem;letter-spacing:.05em;font-weight:500}
+.logo em{color:var(--em);font-style:italic}
+.nav-links{display:flex;gap:38px;align-items:center}
+.nav-links a{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--em);transition:width .35s var(--ease)}
+.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{border:1px solid var(--em);padding:11px 24px;color:var(--em-bright)!important;transition:.3s var(--ease)}
+.nav-cta:hover{background:var(--em);color:var(--ink)!important;box-shadow:0 8px 26px -10px rgba(91,155,213,.6)}
+.burger{display:none;background:none;border:none;cursor:pointer;width:34px;height:24px;position:relative;z-index:110}
+.burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--cream);transition:.35s var(--ease)}
+.burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
+.burger.open span:nth-child(1){top:12px;transform:rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){top:12px;transform:rotate(-45deg)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1900&q=80&auto=format&fit=crop') center 30%/cover no-repeat;animation:heroZoom 16s var(--ease) forwards}
+@keyframes heroZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,11,10,.5) 0%,rgba(7,11,10,.3) 38%,rgba(7,11,10,.92) 80%,var(--ink) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 30%,rgba(91,155,213,.16),transparent 45%)}
+.hero-content{padding:170px 0 90px;width:100%}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:100px;padding:7px 16px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:26px;background:rgba(91,155,213,.06)}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--em-bright);box-shadow:0 0 10px var(--em-bright);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(3rem,7.6vw,6.6rem);line-height:1.02;max-width:14ch;margin:0 0 28px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;background:linear-gradient(120deg,var(--em-bright),var(--em));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lede{max-width:48ch;color:var(--soft);font-size:1.08rem;margin-bottom:42px}
+.hero-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:18px 36px;cursor:pointer;transition:.35s var(--ease);border:none;font-family:'Archivo',sans-serif}
+.btn-em{background:linear-gradient(120deg,var(--em),var(--em-deep));color:#070A0F}
+.btn-em:hover{transform:translateY(-2px);box-shadow:0 16px 44px -12px rgba(91,155,213,.5)}
+.btn-ghost{border:1px solid rgba(237,244,239,.28);color:var(--cream);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--em);color:var(--em-bright)}
+.btn .arrow{transition:transform .35s var(--ease)}
+.btn:hover .arrow{transform:translateX(5px)}
+.hero-strip{border-top:1px solid var(--line-soft);display:grid;grid-template-columns:repeat(3,1fr);background:rgba(11,16,14,.4)}
+.hero-strip>div{padding:24px 28px;border-right:1px solid var(--line-soft);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero-strip>div:last-child{border-right:none}
+.hero-strip strong{display:block;color:var(--cream);font-weight:500;letter-spacing:.06em;margin-bottom:3px;font-size:.92rem}
+.hero-strip .stars{color:var(--em)}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--ink-2)}
+.marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.1rem;color:var(--muted);padding:0 28px;white-space:nowrap}
+.marquee b{color:var(--em);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:130px 0}
+.sec-head{margin-bottom:66px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sec-head h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.08;margin-top:18px;max-width:18ch}
+.sec-head h2 em{font-style:italic;color:var(--em-bright)}
+.sec-head p{max-width:38ch;color:var(--muted);font-size:.95rem}
+.stats{background:var(--ink-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding-top:70px;padding-bottom:70px}
+.stat{text-align:center}
+.stat .n{font-family:'Bodoni Moda',serif;font-size:clamp(2.4rem,5vw,3.4rem);color:var(--em-bright);line-height:1}
+.stat .l{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.menu{border-top:1px solid var(--line)}
+.menu-row{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:baseline;padding:32px 6px;border-bottom:1px solid var(--line);transition:background .35s,padding .35s var(--ease)}
+.menu-row:hover{background:rgba(91,155,213,.05);padding-left:20px}
+.menu-row .idx{font-family:'Bodoni Moda',serif;font-size:.95rem;color:var(--em-deep);font-style:italic}
+.menu-row h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:1.55rem}
+.menu-row .desc{color:var(--muted);font-size:.92rem;margin-top:6px;max-width:52ch}
+.menu-row .meta{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--em);margin-top:10px}
+.price{font-family:'Bodoni Moda',serif;font-size:1.65rem;color:var(--em-bright);white-space:nowrap}
+.demo-note{margin-top:28px;color:var(--muted);font-size:.82rem;font-style:italic;font-family:'Bodoni Moda',serif}
+.team{background:var(--ink-2)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.about-grid .ph{overflow:hidden;border:1px solid var(--line);position:relative}
+.about-grid .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 60%,rgba(91,155,213,.14))}
+.about-grid img{width:100%;aspect-ratio:3/3.4;object-fit:cover;filter:grayscale(22%) contrast(1.05);transition:transform .9s var(--ease),filter .6s}
+.about-grid .ph:hover img{transform:scale(1.05);filter:grayscale(0%)}
+.about-grid h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:2.1rem;margin-bottom:22px;line-height:1.15}
+.about-grid h3 em{font-style:italic;color:var(--em-bright)}
+.about-grid p{color:var(--soft);margin-bottom:16px;max-width:54ch}
+.tags{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tag{border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);transition:.3s}
+.tag:hover{border-color:var(--em);color:var(--em-bright)}
+.booking{position:relative;isolation:isolate}
+.booking::before{content:"";position:absolute;inset:0;z-index:-1;background:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1800&q=70&auto=format&fit=crop') center/cover;opacity:.1}
+.booking::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 40%,rgba(91,155,213,.1),transparent 60%)}
+.booking-card{max-width:760px;margin:0 auto;background:rgba(11,16,14,.92);backdrop-filter:blur(10px);border:1px solid var(--line);padding:58px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.booking-card .eyebrow{margin-bottom:14px}
+.booking-card h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:10px}
+.booking-card>p{color:var(--muted);font-size:.95rem;margin-bottom:40px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--em);font-weight:500}
+.field input,.field select{background:transparent;border:none;border-bottom:1px solid rgba(237,244,239,.25);color:var(--cream);font-family:'Archivo',sans-serif;font-size:1rem;font-weight:300;padding:11px 2px;outline:none;transition:border-color .3s;border-radius:0;color-scheme:dark}
+.field input:focus,.field select:focus{border-bottom-color:var(--em)}
+.field select option{background:var(--ink-2);color:var(--cream)}
+.booking-card .btn{margin-top:38px;width:100%;justify-content:center}
+.wa-note{margin-top:18px;text-align:center;color:var(--muted);font-size:.8rem}
+.reviews{background:var(--ink-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rev{border:1px solid var(--line-soft);padding:40px 32px;background:var(--ink);display:flex;flex-direction:column;gap:18px;transition:border-color .4s,transform .4s var(--ease);position:relative}
+.rev::before{content:"\201C";position:absolute;top:14px;right:24px;font-family:'Bodoni Moda',serif;font-size:4rem;color:var(--line);line-height:1}
+.rev:hover{border-color:var(--line);transform:translateY(-5px)}
+.rev .stars{color:var(--em);letter-spacing:4px;font-size:.9rem}
+.rev blockquote{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.15rem;line-height:1.55;color:var(--soft)}
+.rev .who{margin-top:auto;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.rating-line{margin-top:50px;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.rating-line b{color:var(--em-bright);font-family:'Bodoni Moda',serif;font-size:1.3rem;letter-spacing:0;font-weight:500}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal{overflow:hidden;aspect-ratio:1/1;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s;filter:saturate(.82)}
+.gal:hover img{transform:scale(1.08);filter:saturate(1.05)}
+.gal::after{content:"";position:absolute;inset:0;border:1px solid rgba(91,155,213,0);transition:border-color .4s,inset .4s var(--ease);pointer-events:none}
+.gal:hover::after{border-color:rgba(91,155,213,.6);inset:10px}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}
+.c-item{padding:26px 0;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap}
+.c-item .k{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--em);font-weight:500}
+.c-item .v{font-family:'Bodoni Moda',serif;font-size:1.25rem}
+.c-item .v a{transition:color .3s}
+.c-item .v a:hover{color:var(--em-bright)}
+.hours{border:1px solid var(--line);padding:44px 38px;background:var(--panel);position:relative;overflow:hidden}
+.hours::before{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(91,155,213,.12),transparent 70%)}
+.hours h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:1.5rem;margin-bottom:24px}
+.hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:.9rem;color:var(--muted)}
+.hours-row:last-child{border-bottom:none}
+.hours-row b{color:var(--cream);font-weight:400}
+.hours-row .open{color:var(--em-bright)}
+.hours .note{margin-top:22px;font-size:.8rem;color:var(--muted);font-style:italic;font-family:'Bodoni Moda',serif}
+footer{border-top:1px solid var(--line);padding:56px 0;background:var(--ink-2)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot .logo{font-size:1.2rem}
+.foot p{color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero .badge,.hero h1,.hero .lede,.hero-actions{opacity:0;animation:fadeUp 1s var(--ease) forwards}
+.hero h1{animation-delay:.12s}.hero .lede{animation-delay:.28s}.hero-actions{animation-delay:.44s}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}.hero .badge,.hero h1,.hero .lede,.hero-actions{opacity:1}
+  html{scroll-behavior:auto}
+}
+@media (max-width:960px){
+  .rev-grid{grid-template-columns:1fr 1fr}
+  .contact-grid,.about-grid{grid-template-columns:1fr;gap:48px}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:44px 30px}
+}
+@media (max-width:720px){
+  section{padding:88px 0}
+  .nav-links{position:fixed;inset:0;background:rgba(7,11,10,.97);backdrop-filter:blur(12px);flex-direction:column;justify-content:center;gap:34px;transform:translateX(100%);transition:transform .45s var(--ease)}
+  .nav-links.open{transform:none}.nav-links a{font-size:1rem}.burger{display:block}
+  .hero-strip{grid-template-columns:1fr}
+  .hero-strip>div{border-right:none;border-bottom:1px solid var(--line-soft);padding:16px 28px}
+  .hero-strip>div:last-child{border-bottom:none}
+  .rev-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}.booking-card{padding:38px 26px}
+  .menu-row{grid-template-columns:auto 1fr;gap:6px 16px}
+  .menu-row .price{grid-column:2;justify-self:start;margin-top:6px}.price{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">MURANO <em>Barber Club</em></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#servizi">Servizi</a>
+      <a href="#bottega">La Bottega</a>
+      <a href="#galleria">Galleria</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#prenota" class="nav-cta">Salta la fila</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <div class="badge"><span class="dot"></span>4,9 ★ · 240+ recensioni</div>
+    <h1>Lo skin fade, <em>perfetto.</em></h1>
+    <p class="lede">Skin fade, tagli e barba di precisione su Corso Garibaldi, da Gianluca. Un caffè all’arrivo, attenzione al dettaglio e due parole anche in inglese.</p>
+    <div class="hero-actions">
+      <a href="#prenota" class="btn btn-em">Prenota su WhatsApp <span class="arrow">→</span></a>
+      <a href="#servizi" class="btn btn-ghost">Vedi i servizi</a>
+    </div>
+  </div>
+</section>
+
+<div class="hero-strip">
+  <div><strong><span class="stars">★★★★★</span> 4,9 / 5</strong>240+ recensioni Google</div>
+  <div><strong>Corso Garibaldi 171</strong>Centro, Salerno</div>
+  <div><strong>Lun – Sab</strong>9:00 – 20:00</div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Skin fade specialist <b>·</b></span><span>Tagli di precisione <b>·</b></span><span>Barba &amp; contorni <b>·</b></span><span>Caffè all’arrivo <b>·</b></span><span>Da Gianluca <b>·</b></span><span>Si parla inglese <b>·</b></span>
+  </div>
+</div>
+
+<section class="stats" style="padding:0">
+  <div class="wrap">
+    <div class="stat reveal"><div class="n" data-count="4.9" data-dec="1">0</div><div class="l">Rating Google</div></div>
+    <div class="stat reveal d1"><div class="n" data-count="240" data-suffix="+">0</div><div class="l">Recensioni</div></div>
+    <div class="stat reveal d2"><div class="n" data-count="20" data-suffix="€">0</div><div class="l">Taglio + skin fade</div></div>
+    <div class="stat reveal d3"><div class="n">€10</div><div class="l">A partire da</div></div>
+  </div>
+</section>
+
+<section id="servizi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">I servizi</span><h2>La precisione è <em>tutto.</em></h2></div>
+      <p>Skin fade a zero, contorni netti e barba modellata. Gianluca si prende il tempo che serve — su ogni cliente.</p>
+    </div>
+    <div class="menu">
+      <div class="menu-row reveal"><div class="idx">01</div><div><h3>Taglio</h3><p class="desc">Taglio su misura a forbice e macchinetta, contorni puliti e styling finale.</p><p class="meta">30 min</p></div><div class="price">€17</div></div>
+      <div class="menu-row reveal"><div class="idx">02</div><div><h3>Skin Fade</h3><p class="desc">La specialità della casa: sfumatura a zero, blend perfetto e linee chirurgiche. Finitura a rasoio.</p><p class="meta">40 min</p></div><div class="price">€20</div></div>
+      <div class="menu-row reveal"><div class="idx">03</div><div><h3>Taglio + Barba</h3><p class="desc">Il completo: skin fade o taglio classico, più barba modellata sul viso. Il più richiesto.</p><p class="meta">50 min</p></div><div class="price">€28</div></div>
+      <div class="menu-row reveal"><div class="idx">04</div><div><h3>Barba</h3><p class="desc">Forma, contorni e rifinitura a rasoio con prodotti professionali.</p><p class="meta">20 min</p></div><div class="price">€12</div></div>
+      <div class="menu-row reveal"><div class="idx">05</div><div><h3>Taglio Bimbo</h3><p class="desc">Taglio su misura per i più piccoli, con pazienza e il sorriso giusto.</p><p class="meta">25 min</p></div><div class="price">€13</div></div>
+    </div>
+    <p class="demo-note reveal">* Prezzi e servizi dimostrativi — si personalizzano in 24 ore con il listino reale.</p>
+  </div>
+</section>
+
+<section class="team" id="bottega">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">La bottega</span><h2>Da <em>Gianluca.</em></h2></div></div>
+    <div class="about-grid reveal">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80&auto=format&fit=crop" alt="Gianluca al lavoro da Murano Barber Club" loading="lazy"></div>
+      <div>
+        <h3>Un caffè, e poi <em>al lavoro.</em></h3>
+        <p>Da Murano si entra, si prende un caffè e si parla del taglio che vuoi. Gianluca lavora con calma e precisione — niente fretta, solo dettaglio.</p>
+        <p>Specialista dello skin fade, con una passione anche per il calcio. Anche chi parla solo inglese si trova a casa: conversazione facile e risultato sempre top.</p>
+        <div class="tags"><span class="tag">Skin fade specialist</span><span class="tag">Caffè all’arrivo</span><span class="tag">Si parla inglese</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="prenota">
+  <div class="wrap">
+    <div class="booking-card reveal">
+      <span class="eyebrow">Salta la fila</span>
+      <h2>Prenota il tuo posto</h2>
+      <p>Compila e invia: la richiesta arriva direttamente su WhatsApp. Oppure passa in negozio — i walk-in sono sempre benvenuti.</p>
+      <div class="form-grid">
+        <div class="field"><label for="bName">Nome</label><input id="bName" type="text" placeholder="Il tuo nome" autocomplete="name"></div>
+        <div class="field"><label for="bService">Servizio</label><select id="bService"><option>Taglio</option><option>Sfumatura / Skin Fade</option><option>Taglio + Barba</option><option>Barba</option><option>Rasatura Completa</option></select></div>
+        <div class="field"><label for="bDate">Giorno</label><input id="bDate" type="date"></div>
+        <div class="field"><label for="bTime">Ora preferita</label><select id="bTime"><option>9:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option></select></div>
+      </div>
+      <button class="btn btn-em" id="bookBtn" type="button">Invia su WhatsApp <span class="arrow">→</span></button>
+      <p class="wa-note">Si apre WhatsApp con il messaggio già pronto — basta premere invio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="recensioni">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Recensioni Google</span><h2>Lo dicono <em>i clienti.</em></h2></div></div>
+    <div class="rev-grid">
+      <article class="rev reveal"><div class="stars">★★★★★</div><blockquote>"Skin fade fantastico da Gianluca. Caffè all’arrivo, attenzione al dettaglio top — e due chiacchiere di calcio che rendono tutto più easy."</blockquote><div class="who">Recensione Google</div></article>
+      <article class="rev reveal d1"><div class="stars">★★★★★</div><blockquote>"Taglio e lavaggio brillanti, tutto per 20€. Gianluca parla inglese e ti mette subito a tuo agio. Tornerò di sicuro."</blockquote><div class="who">Recensione Google</div></article>
+      <article class="rev reveal d2"><div class="stars">★★★★★</div><blockquote>"Posto pulito e ben organizzato, mi ha preso senza appuntamento. Super friendly, sembro una persona nuova. Il migliore!"</blockquote><div class="who">Recensione Google</div></article>
+    </div>
+    <p class="rating-line reveal"><b>4,9</b> &nbsp;di media su <b>240+</b> recensioni Google</p>
+  </div>
+</section>
+
+<section id="galleria">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Il negozio</span><h2>Dentro <em>Murano.</em></h2></div><p>Foto dimostrative — si sostituiscono con le foto reali del negozio e dei tuoi lavori.</p></div>
+    <div class="gal-grid">
+      <div class="gal reveal"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=700&q=75&auto=format&fit=crop" alt="Taglio in corso" loading="lazy"></div>
+      <div class="gal reveal d1"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=700&q=75&auto=format&fit=crop" alt="Interno del negozio" loading="lazy"></div>
+      <div class="gal reveal d2"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=75&auto=format&fit=crop" alt="Lavoro di precisione" loading="lazy"></div>
+      <div class="gal reveal"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=75&auto=format&fit=crop" alt="Dettaglio a rasoio" loading="lazy"></div>
+      <div class="gal reveal d1"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=75&auto=format&fit=crop" alt="Cura della barba" loading="lazy"></div>
+      <div class="gal reveal d2"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=700&q=75&auto=format&fit=crop" alt="Strumenti del mestiere" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Dove siamo</span><h2>Nel centro di <em>Salerno.</em></h2></div></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="c-item"><span class="k">Telefono</span><span class="v"><a href="tel:+393514158866">+39 351 415 8866</a></span></div>
+        <div class="c-item"><span class="k">WhatsApp</span><span class="v"><a href="https://wa.me/393514158866" target="_blank" rel="noopener">Scrivici un messaggio</a></span></div>
+        <div class="c-item"><span class="k">Indirizzo</span><span class="v">Corso Giuseppe Garibaldi 171 — 84122 Salerno</span></div>
+        <div class="c-item"><span class="k">Walk-in</span><span class="v">Benvenuti, da lunedì a sabato</span></div>
+      </div>
+      <div class="hours reveal d1">
+        <h3>Orari di apertura</h3>
+        <div class="hours-row"><b>Lunedì — Sabato</b><span>9:00 – 20:00</span></div>
+        <div class="hours-row"><b>Domenica</b><span style="color:var(--em)">Chiuso</span></div>
+        <p class="note">Meglio prenotare — lo skin fade va fatto con calma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo">MURANO <em>Barber Club</em></a>
+    <p>© 2026 Murano Barber Club · Salerno — Sito dimostrativo realizzato da Gabriel Rossi</p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', scrollY > 40);
+  const h = document.documentElement;
+  progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive:true});
+
+const burger = document.getElementById('burger');
+const links = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open'); burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+}));
+
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const c = e.target.querySelector('[data-count]');
+    if (c && !c.dataset.done){ c.dataset.done = 1; countUp(c); }
+    io.unobserve(e.target);
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+function countUp(el){
+  const target = parseFloat(el.dataset.count);
+  const dec = parseInt(el.dataset.dec || 0);
+  const suffix = el.dataset.suffix || '';
+  const dur = 1100, t0 = performance.now();
+  function frame(t){
+    const p = Math.min(1, (t - t0) / dur);
+    const val = target * (1 - Math.pow(1 - p, 3));
+    el.textContent = (dec ? val.toFixed(dec).replace('.', ',') : Math.round(val)) + suffix;
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+document.getElementById('bookBtn').addEventListener('click', () => {
+  const nameEl = document.getElementById('bName');
+  const name = nameEl.value.trim();
+  if (!name){ nameEl.style.borderBottomColor = '#c0392b'; nameEl.focus(); return; }
+  nameEl.style.borderBottomColor = '';
+  const s = document.getElementById('bService').value;
+  const d = document.getElementById('bDate').value;
+  const t = document.getElementById('bTime').value;
+  let dateTxt = '';
+  if (d){
+    const dt = new Date(d + 'T00:00:00');
+    dateTxt = ' per ' + dt.toLocaleDateString('it-IT', {weekday:'long', day:'numeric', month:'long'});
+  }
+  const msg = `Ciao! Vorrei prenotare: ${s}${dateTxt} alle ${t}. Sono ${name}.`;
+  window.open('https://wa.me/393514158866?text=' + encodeURIComponent(msg), '_blank');
+});
+
+document.getElementById('bDate').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
